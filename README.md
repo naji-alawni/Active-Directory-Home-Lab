@@ -17,12 +17,26 @@ This lab simulates a real-world enterprise scenario where I built an Active Dire
 <img width="1035" height="1090" alt="image" src="https://github.com/user-attachments/assets/36255ee7-cbcd-42e3-ad43-dc1de1be0d9c" />
 
 
-The lab consists of:
+The lab consists of 4 virtual machines on VirtualBox (NAT Network):
+
 - **Domain Controller:** Windows Server 2022 (IP: 192.168.10.7)
-- **SIEM:** Splunk Enterprise (IP: 192.168.10.10)
-- **Target:** Windows 10 with Active Directory membership (DHCP)
-- **Attacker:** Kali Linux (IP: 192.168.10.250)
-- **Network:** 192.168.10.0/24 (Host-Only)
+  - Active Directory Domain Services
+  - Splunk Universal Forwarder + Sysmon for log collection
+
+- **SIEM Server:** Splunk Enterprise (IP: 192.168.10.10)
+  - Centralized log collection and analysis platform
+  - Real-time threat detection and event correlation
+
+- **Target Machine:** Windows 10 (DHCP)
+  - Member of Naji.local domain
+  - Splunk Universal Forwarder + Sysmon for endpoint telemetry
+  - Atomic Red Team for technique simulation
+
+- **Attacker Machine:** Kali Linux (IP: 192.168.10.250)
+  - Red team operations (Hydra brute force attack)
+  - Security testing and penetration testing tools
+
+**Network:** 192.168.10.0/24 (NAT Network)
 
 ---
 
